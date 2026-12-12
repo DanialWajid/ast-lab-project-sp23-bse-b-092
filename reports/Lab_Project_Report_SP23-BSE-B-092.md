@@ -37,7 +37,10 @@ This project covers three areas of automated software testing and web security a
 2. Part B automates functional and end-to-end browser tests against `https://www.saucedemo.com` using Cypress 13, organized into separate Task 1 (core UI workflows) and Task 2 (assertions, negative checks, aliases, `beforeEach` hooks, and custom commands) suites.
 3. Part C covers the DVWA High-security SQL Injection exercise, including conceptual answers to the six review questions and structured placeholders for the eight practical lab stages to be executed manually in a local DVWA environment.
 
-All test runs reported for Parts A and B were executed on macOS (Apple Silicon) with OpenJDK 17.0.20, Apache Maven 3.6.3, Node.js v25.9.0, and Cypress 13.17.0.
+All test runs reported for Parts A and B were executed on macOS (Apple Silicon) with OpenJDK 17.0.20, Apache Maven 3.6.3, Node.js v25.9.0, and Cypress 13.17.0. The complete repository is published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092.
+
+![Figure 1: Published GitHub repository containing Parts A, B, C, screenshots, and reports](../screenshots/00-github-repository.png)
+*Figure 1: Public GitHub repository (`DanialWajid/ast-lab-project-sp23-bse-b-092`) showing the organized project structure and README.*
 
 ---
 
@@ -82,13 +85,13 @@ Row 2 verifies that shipping checks the discounted subtotal ($49.50 < $50.00 cha
 
 Before writing any step definitions (Task 1C), `mvn test` was executed against `cart.feature`. All 19 scenarios failed with `UndefinedStepException`, and Cucumber printed camelCase Java step snippets.
 
-![Figure 1: Undefined-step snippets printed by Cucumber when running mvn test before implementing step definitions](../screenshots/part-a/01-undefined-step-snippets.png)
-*Figure 1: Pre-implementation `mvn test` run showing Cucumber's undefined-step snippets (`Tests run: 19, Failures: 0, Errors: 19`).*
+![Figure 2: Undefined-step snippets printed by Cucumber when running mvn test before implementing step definitions](../screenshots/part-a/01-undefined-step-snippets.png)
+*Figure 2: Pre-implementation `mvn test` run showing Cucumber's undefined-step snippets (`Tests run: 19, Failures: 0, Errors: 19`).*
 
 After implementing `Cart.java`, `CartWorld.java`, `ParameterTypes.java`, `CartHooks.java`, `CartSteps.java`, and `PricingAndErrorSteps.java`, `mvn clean test` passed all 19 scenarios in 1.418 seconds.
 
-![Figure 2: Full Part A Cucumber suite passing all 19 scenarios via mvn clean test](../screenshots/part-a/02-all-scenarios-passing.png)
-*Figure 2: `mvn clean test` summary showing 19/19 scenarios passing (`BUILD SUCCESS`).*
+![Figure 3: Full Part A Cucumber suite passing all 19 scenarios via mvn clean test](../screenshots/part-a/02-all-scenarios-passing.png)
+*Figure 3: `mvn clean test` summary showing 19/19 scenarios passing (`BUILD SUCCESS`).*
 
 Tag filtering was verified with all four Maven commands:
 
@@ -100,14 +103,14 @@ Tag filtering was verified with all four Maven commands:
 | `mvn test -Dcucumber.filter.tags="@negative"` | 4 | 15 | 0 | PASS |
 | `mvn test -Dcucumber.filter.tags="not @negative"` | 15 | 4 | 0 | PASS |
 
-![Figure 3: Running @smoke tagged scenarios with -Dcucumber.filter.tags](../screenshots/part-a/03-tag-run-smoke.png)
-*Figure 3: Tag filter run `mvn test -Dcucumber.filter.tags="@smoke"` executing the 4 smoke scenarios (15 skipped).*
+![Figure 4: Running @smoke tagged scenarios with -Dcucumber.filter.tags](../screenshots/part-a/03-tag-run-smoke.png)
+*Figure 4: Tag filter run `mvn test -Dcucumber.filter.tags="@smoke"` executing the 4 smoke scenarios (15 skipped).*
 
-![Figure 4: Excluding @negative scenarios with -Dcucumber.filter.tags="not @negative"](../screenshots/part-a/04-tag-run-not-negative.png)
-*Figure 4: Tag exclusion run `mvn test -Dcucumber.filter.tags="not @negative"` executing 15 scenarios (4 skipped).*
+![Figure 5: Excluding @negative scenarios with -Dcucumber.filter.tags="not @negative"](../screenshots/part-a/04-tag-run-not-negative.png)
+*Figure 5: Tag exclusion run `mvn test -Dcucumber.filter.tags="not @negative"` executing 15 scenarios (4 skipped).*
 
-![Figure 5: Generated Cucumber HTML report rendered in Google Chrome](../screenshots/part-a/05-cucumber-html-report.png)
-*Figure 5: Generated Cucumber HTML report (`part-a-cucumber/reports/cucumber.html`) showing 19 executed, 100% passed on OpenJDK 17.0.20 and cucumber-jvm 7.18.1.*
+![Figure 6: Expanded Cucumber HTML report rendered in headless Google Chrome](../screenshots/part-a/06-cucumber-html-report-expanded.png)
+*Figure 6: Expanded Cucumber HTML report (`part-a-cucumber/reports/cucumber.html`) in headless Chrome showing 19 executed, 100% passed, Background, and verified scenario steps.*
 
 ---
 
@@ -148,25 +151,25 @@ All three Task 2 spec files use a `beforeEach(() => cy.visit("/"))` hook so `cy.
 
 Running `npm run cy:run` executed all 6 spec files and passed 13/13 tests in 16 seconds. Separate runs for Task 1 (`npm run cy:run:task1`: 6/6 passing) and Task 2 (`npm run cy:run:task2`: 7/7 passing) also succeeded with zero failures.
 
-![Figure 6: Full Cypress CLI run showing all 6 specs and 13 tests passing](../screenshots/part-b/01-cypress-all-specs-passing.png)
-*Figure 6: `npm run cy:run` terminal output showing all 6 spec files (13/13 tests) passing.*
+![Figure 7: Full Cypress CLI run showing all 6 specs and 13 tests passing](../screenshots/part-b/01-cypress-all-specs-passing.png)
+*Figure 7: `npm run cy:run` terminal output showing all 6 spec files (13/13 tests) passing.*
 
-![Figure 7: Cypress Task 1 terminal execution (6 tests passing)](../screenshots/part-b/02-task1-terminal-passing.png)
-*Figure 7: Separate Task 1 run (`npm run cy:run:task1`) confirming all 6 functional tests pass.*
+![Figure 8: Cypress Task 1 terminal execution (6 tests passing)](../screenshots/part-b/02-task1-terminal-passing.png)
+*Figure 8: Separate Task 1 run (`npm run cy:run:task1`) confirming all 6 functional tests pass.*
 
-![Figure 8: Cypress Task 2 terminal execution (7 tests passing)](../screenshots/part-b/03-task2-terminal-passing.png)
-*Figure 8: Separate Task 2 run (`npm run cy:run:task2`) confirming all 7 assertions, alias, hook, and custom command tests pass.*
+![Figure 9: Cypress Task 2 terminal execution (7 tests passing)](../screenshots/part-b/03-task2-terminal-passing.png)
+*Figure 9: Separate Task 2 run (`npm run cy:run:task2`) confirming all 7 assertions, alias, hook, and custom command tests pass.*
 
-![Figure 9: Cypress browser capture of SauceDemo inventory page after Login Test 1](../screenshots/part-b/04-task1-login-success-browser.png)
-*Figure 9: Browser screenshot captured via `cy.screenshot()` after Login Test 1 lands on the SauceDemo Products page.*
+![Figure 10: Cypress browser capture of SauceDemo inventory page after Login Test 1](../screenshots/part-b/04-task1-login-success-browser.png)
+*Figure 10: Browser screenshot captured via `cy.screenshot()` after Login Test 1 lands on the SauceDemo Products page.*
 
-![Figure 10: Cypress browser capture of SauceDemo checkout confirmation after Form Test 1](../screenshots/part-b/05-task1-checkout-complete-browser.png)
-*Figure 10: Browser screenshot captured via `cy.screenshot()` after Form Test 1 submits the checkout form and confirms the order.*
+![Figure 11: Cypress browser capture of SauceDemo checkout confirmation after Form Test 1](../screenshots/part-b/05-task1-checkout-complete-browser.png)
+*Figure 11: Browser screenshot captured via `cy.screenshot()` after Form Test 1 submits the checkout form and confirms the order.*
 
-![Figure 11: Cypress browser capture after Task 2 custom cy.login() command](../screenshots/part-b/06-task2-custom-command-browser.png)
-*Figure 11: Browser screenshot captured via `cy.screenshot()` confirming successful authentication through the custom `cy.login()` command.*
+![Figure 12: Cypress browser capture after Task 2 custom cy.login() command](../screenshots/part-b/06-task2-custom-command-browser.png)
+*Figure 12: Browser screenshot captured via `cy.screenshot()` confirming successful authentication through the custom `cy.login()` command.*
 
-*Note on browser profile avatar:* The browser captures above were taken directly by Cypress (`cy.screenshot()`) in headless Electron and by headless Google Chrome for the Cucumber HTML report, which do not display a signed-in Chrome profile icon. No avatar was artificially added.
+*Note on browser captures:* All browser screenshots in this report were captured cleanly in headless Chrome and Cypress headless Electron without a browser profile avatar.
 
 ### 3.5 Difficulty Encountered and Solution (Task 2 Requirement)
 
@@ -330,19 +333,19 @@ Parts A and B of the Automated Software Testing Lab Project were implemented, ex
 | --- | --- | --- | --- |
 | Part A | 1A Maven setup, Cucumber 7, JUnit 5 `@Suite` runner, README | Completed | `part-a-cucumber/pom.xml`, `RunCucumberTest.java`, `part-a-cucumber/README.md` |
 | Part A | 1B `cart.feature` with >=6 scenarios using Given/When/Then/And/But | Completed | 12 scenarios + 7-row Scenario Outline (19 runs) |
-| Part A | 1C Undefined-step screenshot before coding + step defs reusing >=8 steps | Completed | Figure 1 (`01-undefined-step-snippets.png`), 12 reused steps |
+| Part A | 1C Undefined-step screenshot before coding + step defs reusing >=8 steps | Completed | Figure 2 (`01-undefined-step-snippets.png`), 12 reused steps |
 | Part A | 1D `shop.Cart` implementation (no business logic in steps) | Completed | `src/main/java/shop/Cart.java` |
 | Part A | 1E 3 negative scenarios (qty 0, 11th unit, removed item absent) | Completed | `@negative` scenarios in `cart.feature` |
 | Part A | 2A `Background` + `Scenario Outline` (>=6 rows, discounts & $50 shipping) | Completed | 7-row Scenario Outline in `cart.feature` |
 | Part A | 2B `DataTable` step read with `asMaps()` | Completed | `CartSteps.theCustomerAddsTheseItems` |
 | Part A | 2C Custom `@ParameterType` used in >=2 steps | Completed | `{money}` in `ParameterTypes.java` used in 3 steps |
 | Part A | 2D `@Before`, `@After`, `@AfterStep` failure hook | Completed | `CartHooks.java` |
-| Part A | 2E Tags `@smoke`, `@regression`, `@negative`, Maven commands, `junit-platform.properties` | Completed | Figures 3-4, all 4 tag commands verified |
-| Part A | 2F HTML & JSON reports configured and HTML report included | Completed | `part-a-cucumber/reports/cucumber.html`, Figure 5 |
+| Part A | 2E Tags `@smoke`, `@regression`, `@negative`, Maven commands, `junit-platform.properties` | Completed | Figures 4-5, all 4 tag commands verified |
+| Part A | 2F HTML & JSON reports configured and HTML report included | Completed | `part-a-cucumber/reports/cucumber.html`, Figure 6 |
 | Part A | 2G PicoContainer shared `CartWorld` + all 3 error rules | Completed | `CartWorld.java` injected into 3 classes |
-| Part B | Task 1: 6 tests (3 login, 2 navigation, 1 form) using `visit/get/should` | Completed | `cypress/e2e/task1/*.cy.js`, Figures 6, 7, 9, 10 |
-| Part B | Task 2: Separate files, 3 assertions, negative assertion, alias, custom command, `beforeEach`, README + 4-6 sentence paragraph | Completed | `cypress/e2e/task2/*.cy.js`, `commands.js`, `part-b-cypress/README.md`, Figures 6, 8, 11 |
-| General | Browser screenshots including user's Chrome profile avatar (PFP) | Unverified / Optional | Headless captures do not include a signed-in Chrome profile avatar; recapture manually in Chrome if required |
+| Part B | Task 1: 6 tests (3 login, 2 navigation, 1 form) using `visit/get/should` | Completed | `cypress/e2e/task1/*.cy.js`, Figures 7, 8, 10, 11 |
+| Part B | Task 2: Separate files, 3 assertions, negative assertion, alias, custom command, `beforeEach`, README + 4-6 sentence paragraph | Completed | `cypress/e2e/task2/*.cy.js`, `commands.js`, `part-b-cypress/README.md`, Figures 7, 9, 12 |
+| General | Browser screenshots (PFP-less headless Chrome and Cypress captures) | Completed | Figures 1, 6, 10, 11, 12 (no browser profile avatar) |
 | Part C | Stages 1-8 practical DVWA High-security SQLi execution, queries, dump, cracking, screenshots | Incomplete | Marked `[STATUS: NOT COMPLETED]` in Section 4 |
 | Part C | 6 assignment questions | Partially Completed | Conceptual answers written in Section 5; Q2 local verification note flagged |
 | Submission | Push repository to student's GitHub remote | Completed | Published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092 |

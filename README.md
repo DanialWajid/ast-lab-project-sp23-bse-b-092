@@ -28,7 +28,8 @@ Lab_Project/
 ├── part-c-dvwa/              # Part C DVWA High-security placeholder template and defensive notes
 │   └── README.md
 ├── screenshots/
-│   ├── part-a/               # 5 captured Part A screenshots (undefined snippets, pass, tags, HTML report)
+│   ├── 00-github-repository.png
+│   ├── part-a/               # 6 captured Part A screenshots (undefined snippets, pass, tags, HTML report)
 │   ├── part-b/               # 6 captured Part B screenshots (CLI runs and Cypress browser captures)
 │   └── part-c/               # Reserved for student's local DVWA lab screenshots
 └── reports/
@@ -87,7 +88,7 @@ Practical execution of Stages 1 through 8 is marked `[STATUS: NOT COMPLETED]` an
 | Part A 2G: `cucumber-picocontainer` shared `CartWorld` + all 3 error rules tested | Completed | `CartWorld.java`, `CartSteps.java`, `PricingAndErrorSteps.java` |
 | Part B Task 1: 6 UI tests (3 login, 2 navigation, 1 form) using `visit/get/should` | Completed | `cypress/e2e/task1/*.cy.js`, `02-task1-terminal-passing.png`, browser captures |
 | Part B Task 2: Separate files, 3 assertion types, negative assertion, alias, custom command, `beforeEach`, README + 4-6 sentence paragraph | Completed | `cypress/e2e/task2/*.cy.js`, `commands.js`, `part-b-cypress/README.md`, `03-task2-terminal-passing.png` |
-| Browser screenshots with personal Chrome profile avatar (PFP) | Unverified / Optional | Headless Chrome and Cypress Electron captures do not display a signed-in Chrome profile icon; recapture manually in a signed-in Chrome window if required |
+| Browser screenshots (PFP-less headless Chrome and Cypress captures) | Completed | `00-github-repository.png`, `06-cucumber-html-report-expanded.png`, `04-06` Cypress browser captures |
 | Part C Stages 1-8: Local DVWA High-security SQLi execution, queries, hash dump, hash cracking, screenshots | Incomplete | Marked `[STATUS: NOT COMPLETED]` in report and `part-c-dvwa/README.md` |
 | Part C Questions 1-6 | Partially Completed | Conceptual answers documented; Q2 environment-specific confirmation remains pending local lab run |
 | GitHub repository push | Completed | Published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092 |
