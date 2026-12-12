@@ -1,0 +1,11 @@
+# Maven build output (saved report snapshot lives in part-a-cucumber/reports/)
+part-a-cucumber/target/
+
+# Node dependencies
+part-b-cypress/node_modules/
+
+# OS / Editor artifacts
+.DS_Store
+*.iml
+.idea/
+.vscode/

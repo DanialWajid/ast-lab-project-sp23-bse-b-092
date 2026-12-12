@@ -1,0 +1,15 @@
+{
+  "name": "part-b-cypress-e2e",
+  "version": "1.0.0",
+  "description": "Part B - Automated Software Testing Lab Project (Cypress E2E Tasks 1 and 2)",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:task1": "cypress run --spec \"cypress/e2e/task1/**/*.cy.js\"",
+    "cy:run:task2": "cypress run --spec \"cypress/e2e/task2/**/*.cy.js\""
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
