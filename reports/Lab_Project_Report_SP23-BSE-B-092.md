@@ -25,7 +25,6 @@ Department of Computer Sciences
 5. [Answers to Assignment Questions](#5-answers-to-assignment-questions)
 6. [Conclusion](#6-conclusion)
 7. [References](#7-references)
-8. [Appendix: Requirement Verification Checklist](#8-appendix-requirement-verification-checklist)
 
 ---
 
@@ -318,28 +317,3 @@ Parts A and B of the Automated Software Testing Lab Project were implemented, ex
 7. MySQL 8.0 Reference Manual: `INFORMATION_SCHEMA` Tables: https://dev.mysql.com/doc/refman/8.0/en/information-schema.html
 8. OWASP SQL Injection Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 9. OWASP Password Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
-
----
-
-## 8. Appendix: Requirement Verification Checklist
-
-| Area | Requirement | Status | Notes / Evidence |
-| --- | --- | --- | --- |
-| Part A | 1A Maven setup, Cucumber 7, JUnit 5 `@Suite` runner, README | Completed | `part-a-cucumber/pom.xml`, `RunCucumberTest.java`, `part-a-cucumber/README.md` |
-| Part A | 1B `cart.feature` with >=6 scenarios using Given/When/Then/And/But | Completed | 12 scenarios + 7-row Scenario Outline (19 runs) |
-| Part A | 1C Undefined-step screenshot before coding + step defs reusing >=8 steps | Completed | Figure 2 (`01-undefined-step-snippets.png`), 12 reused steps |
-| Part A | 1D `shop.Cart` implementation (no business logic in steps) | Completed | `src/main/java/shop/Cart.java` |
-| Part A | 1E 3 negative scenarios (qty 0, 11th unit, removed item absent) | Completed | `@negative` scenarios in `cart.feature` |
-| Part A | 2A `Background` + `Scenario Outline` (>=6 rows, discounts & $50 shipping) | Completed | 7-row Scenario Outline in `cart.feature` |
-| Part A | 2B `DataTable` step read with `asMaps()` | Completed | `CartSteps.theCustomerAddsTheseItems` |
-| Part A | 2C Custom `@ParameterType` used in >=2 steps | Completed | `{money}` in `ParameterTypes.java` used in 3 steps |
-| Part A | 2D `@Before`, `@After`, `@AfterStep` failure hook | Completed | `CartHooks.java` |
-| Part A | 2E Tags `@smoke`, `@regression`, `@negative`, Maven commands, `junit-platform.properties` | Completed | Figures 4-5, all 4 tag commands verified |
-| Part A | 2F HTML & JSON reports configured and HTML report included | Completed | `part-a-cucumber/reports/cucumber.html`, Figure 6 |
-| Part A | 2G PicoContainer shared `CartWorld` + all 3 error rules | Completed | `CartWorld.java` injected into 3 classes |
-| Part B | Task 1: 6 tests (3 login, 2 navigation, 1 form) using `visit/get/should` | Completed | `cypress/e2e/task1/*.cy.js`, Figures 7, 8, 10, 11 |
-| Part B | Task 2: Separate files, 3 assertions, negative assertion, alias, custom command, `beforeEach`, README + 4-6 sentence paragraph | Completed | `cypress/e2e/task2/*.cy.js`, `commands.js`, `part-b-cypress/README.md`, Figures 7, 9, 12 |
-| General | Browser screenshots (PFP-less headless Chrome and Cypress captures) | Completed | Figures 1, 6, 10, 11, 12 (no browser profile avatar) |
-| Part C | Stages 1-8 practical DVWA High-security SQLi execution, queries, dump, cracking, screenshots | Completed | All 8 stages executed live in local DVWA High security; see Section 4 and Figures 13-26 |
-| Part C | 6 assignment questions | Completed | Conceptual answers in Section 5; Q2 confirmed `-- -` works in practice (Stages 3-7) |
-| Submission | Push repository to student's GitHub remote | Completed | Published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092 |
