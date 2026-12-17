@@ -25,13 +25,13 @@ Lab_Project/
 │       ├── e2e/task1/        # Task 1 functional tests (6 tests across 3 specs)
 │       ├── e2e/task2/        # Task 2 assertions, aliases, hooks, custom command (7 tests across 3 specs)
 │       └── support/          # commands.js (cy.login) and e2e.js
-├── part-c-dvwa/              # Part C DVWA High-security placeholder template and defensive notes
+├── part-c-dvwa/              # Part C DVWA High-security SQLi documentation and defensive notes
 │   └── README.md
 ├── screenshots/
 │   ├── 00-github-repository.png
 │   ├── part-a/               # 6 captured Part A screenshots (undefined snippets, pass, tags, HTML report)
 │   ├── part-b/               # 6 captured Part B screenshots (CLI runs and Cypress browser captures)
-│   └── part-c/               # Reserved for student's local DVWA lab screenshots
+│   └── part-c/               # 14 captured Part C screenshots (DVWA High-security Stages 1-8 & CrackStation)
 └── reports/
     ├── Lab_Project_Report_SP23-BSE-B-092.md
     ├── Lab_Project_Report_SP23-BSE-B-092.docx
@@ -68,7 +68,7 @@ Verified result: 6/6 spec files and 13/13 tests passing (Task 1: 6 tests, Task 2
 
 ### Part C: DVWA SQL Injection (High Security)
 
-Practical execution of Stages 1 through 8 is marked `[STATUS: NOT COMPLETED]` and must be run manually inside a local DVWA lab instance. Conceptual answers to the six assignment questions and evidence placeholders are documented in `reports/Lab_Project_Report_SP23-BSE-B-092.md` and `part-c-dvwa/README.md`.
+Stages 1 through 8 were executed live against a local DVWA instance (`http://localhost:8080`, `vulnerables/web-dvwa`) set to High security, and all six assignment questions are answered and verified in `reports/Lab_Project_Report_SP23-BSE-B-092.md` and `part-c-dvwa/README.md`, with 14 screenshots saved in `screenshots/part-c/`.
 
 ## Requirement Verification Checklist
 
@@ -89,6 +89,6 @@ Practical execution of Stages 1 through 8 is marked `[STATUS: NOT COMPLETED]` an
 | Part B Task 1: 6 UI tests (3 login, 2 navigation, 1 form) using `visit/get/should` | Completed | `cypress/e2e/task1/*.cy.js`, `02-task1-terminal-passing.png`, browser captures |
 | Part B Task 2: Separate files, 3 assertion types, negative assertion, alias, custom command, `beforeEach`, README + 4-6 sentence paragraph | Completed | `cypress/e2e/task2/*.cy.js`, `commands.js`, `part-b-cypress/README.md`, `03-task2-terminal-passing.png` |
 | Browser screenshots (PFP-less headless Chrome and Cypress captures) | Completed | `00-github-repository.png`, `06-cucumber-html-report-expanded.png`, `04-06` Cypress browser captures |
-| Part C Stages 1-8: Local DVWA High-security SQLi execution, queries, hash dump, hash cracking, screenshots | Incomplete | Marked `[STATUS: NOT COMPLETED]` in report and `part-c-dvwa/README.md` |
-| Part C Questions 1-6 | Partially Completed | Conceptual answers documented; Q2 environment-specific confirmation remains pending local lab run |
+| Part C Stages 1-8: Local DVWA High-security SQLi execution, queries, hash dump, hash cracking, screenshots | Completed | `screenshots/part-c/01-*.png`–`14-*.png`, `part-c-dvwa/README.md`, Section 4 of report |
+| Part C Questions 1-6 | Completed | Conceptual answers in Section 5; Q2 confirmed `-- -` works in practice (Stage 2, Figures 16-17) |
 | GitHub repository push | Completed | Published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092 |
