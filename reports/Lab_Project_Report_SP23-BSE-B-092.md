@@ -15,6 +15,7 @@ Department of Computer Sciences
 | Section | B |
 | Date | December 12, 2026 |
 | GitHub Repository | https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092 |
+| Walkthrough Videos (Drive) | https://drive.google.com/drive/folders/1iMNR7T8cCILk7xjYmCarRsFNGCQRHvZK |
 
 ## Table of Contents
 
@@ -36,7 +37,7 @@ This project covers three areas of automated software testing and web security a
 2. Part B automates functional and end-to-end browser tests against `https://www.saucedemo.com` using Cypress 13, organized into separate Task 1 (core UI workflows) and Task 2 (assertions, negative checks, aliases, `beforeEach` hooks, and custom commands) suites.
 3. Part C covers the DVWA High-security SQL Injection exercise: conceptual answers to the six review questions, plus all eight practical lab stages executed live against a local DVWA instance, with screenshots and findings documented in Section 4.
 
-All test runs reported for Parts A and B were executed on macOS (Apple Silicon) with OpenJDK 17.0.20, Apache Maven 3.6.3, Node.js v25.9.0, and Cypress 13.17.0. The complete repository is published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092.
+All test runs reported for Parts A and B were executed on macOS (Apple Silicon) with OpenJDK 17.0.20, Apache Maven 3.6.3, Node.js v25.9.0, and Cypress 13.17.0. The complete repository is published at https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092, and the Part A & Part B walkthrough video clips are available at https://drive.google.com/drive/folders/1iMNR7T8cCILk7xjYmCarRsFNGCQRHvZK.
 
 ![Figure 1: Published GitHub repository containing Parts A, B, C, screenshots, and reports](../screenshots/00-github-repository.png)
 *Figure 1: Public GitHub repository (`DanialWajid/ast-lab-project-sp23-bse-b-092`) showing the organized project structure and README.*

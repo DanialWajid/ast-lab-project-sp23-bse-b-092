@@ -6,6 +6,7 @@
 - **Instructor:** Ms. Yella Mehroze
 - **Student:** Danial Wajid (`SP23-BSE-B-092`), Section B, 8th Semester (SP23-BSE)
 - **GitHub Repository:** https://github.com/DanialWajid/ast-lab-project-sp23-bse-b-092
+- **Walkthrough Videos (Google Drive):** https://drive.google.com/drive/folders/1iMNR7T8cCILk7xjYmCarRsFNGCQRHvZK
 
 ## Repository Structure
 
